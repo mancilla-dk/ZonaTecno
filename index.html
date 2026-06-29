@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZONATECNO | Imperio Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00ff88;
+            --primary-glow: rgba(0, 255, 136, 0.4);
+            --dark-bg: #080808;
+            --card-bg: #121212;
+            --text-main: #ffffff;
+            --text-sec: #bbbbbb;
+            --border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Rajdhani', sans-serif; }
+
+        body {
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 80px; 
+        }
+
+        /* --- SKELETON LOADER (NUEVO) --- */
+        #skeleton-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: var(--dark-bg); z-index: 9999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        
+        .sk-header { width: 80%; height: 40px; margin-bottom: 30px; border-radius: 8px; }
+        .sk-hero-title { width: 70%; height: 60px; margin-bottom: 20px; border-radius: 8px; }
+        .sk-hero-text { width: 90%; height: 20px; margin-bottom: 10px; border-radius: 4px; }
+        .sk-row { display: flex; gap: 15px; width: 100%; justify-content: center; margin-top: 40px; }
+        .sk-card { width: 100px; height: 100px; border-radius: 15px; }
+
+        .skeleton-anim {
+            background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Ocultar contenido real hasta cargar */
+        #main-content { opacity: 0; transition: opacity 0.5s ease-in; }
+
+        /* --- NAVBAR --- */
+        nav {
+            background: rgba(8, 8, 8, 0.95);
+            padding: 15px 20px;
+            border-bottom: var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .logo span { color: var(--primary); }
+
+        .social-nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .social-nav a {
+            color: white;
+            margin-left: 15px;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        .admin-trigger-nav {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid var(--primary);
+            margin-left: 15px;
+            transition: transform 0.3s;
+        }
+        .admin-trigger-nav:hover { transform: scale(1.1); box-shadow: 0 0 10px var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 30px 20px 10px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+       
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+                        h1 .txt-degradado, h1 .txt-degradado span {
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+         
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-sec);
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* --- ESTILOS CARRUSEL --- */
+                .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 30px 0 15px;
+            text-transform: uppercase;
+        }
+
+        .carrusel-wrapper {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+            padding: 10px 0 40px;
+        }
+
+        .carrusel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .carrusel-slide {
+            min-width: 100%;
+            padding: 0 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .carrusel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .dot.active { background: var(--primary); }
+
+        
+                /* --- NUEVOS MÓDULOS CATÁLOGO/SISTEMAS ESTILO NEÓN --- */
+        .neon-vertical-box {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 10px 0;
+            max-width: 100%;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+               .catalog-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: auto;
+            -webkit-overflow-scrolling: touch;
+            gap: 0;
+            padding: 20px 15%;
+        }
+
+        .catalog-carousel::-webkit-scrollbar { display: none; }
+        .catalog-item {
+            min-width: 70%;
+            scroll-snap-align: center;
+            background: transparent;
+            border: none;
+            padding: 0 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0.3;
+            transform: scale(0.75);
+            filter: blur(4px);
+            z-index: 1;
+        }
+        .catalog-item.active-item {
+            opacity: 1;
+            transform: scale(1);
+            filter: blur(0);
+            z-index: 2;
+        }
+
+               .catalog-img {
+            width: 100%;
+            height: auto;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background: transparent;
+            transition: all 0.5s ease;
+        }
+
+        .active-item .catalog-img {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px var(--primary-glow), inset 0 0 10px var(--primary-glow);
+        }
+
+              .catalog-title { color: var(--text-main); font-size: 1.4rem; margin-bottom: 5px; text-transform: uppercase; }
+        /* Eliminado flex-grow: 1 para quitar el hueco entre texto y botón */
+        .catalog-desc { color: var(--text-sec); font-size: 1rem; margin-bottom: 15px; }
+
+        /* --- ANIMACIONES DE TEXTO Y TÍTULOS --- */
+        .anim-slide-up { animation: slideUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; opacity: 0; transform: translateY(30px); }
+        .anim-fade-in { animation: fadeIn 1.2s ease-in forwards; opacity: 0; }
+                .delay-1 { animation-delay: 0.2s; transition-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; transition-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; transition-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; transition-delay: 0.8s; }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* --- ANIMACIONES --- */
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); text-shadow: 0 0 5px var(--primary); }
+            50% { transform: translateY(-8px); text-shadow: 0 0 15px var(--primary); }
+            100% { transform: translateY(0px); text-shadow: 0 0 5px var(--primary); }
+        }
+        @keyframes swing {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .anim-heart i { animation: heartbeat 1.5s infinite; color: #ff3366 !important; }
+        .anim-tech i { animation: floating 3s ease-in-out infinite; }
+        .anim-mail i { animation: swing 2s ease-in-out infinite; }
+
+        /* --- TARJETAS --- */
+        .social-card {
+            width: 100%;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .bg-yt { background: linear-gradient(45deg, #FF0000, #990000); }
+        .bg-wa { background: linear-gradient(45deg, #25D366, #128C7E); }
+        .bg-fb { background: linear-gradient(45deg, #1877F2, #0d4b9e); }
+        .social-card i { font-size: 3rem; margin-bottom: 15px; }
+        .social-btn {
+            background: white; color: #000; padding: 8px 20px;
+            border-radius: 20px; font-weight: bold; text-decoration: none;
+            display: inline-block; margin-top: 15px;
+        }
+
+        /* --- NUEVA SECCIÓN: FEEDBACK Y CONTACTO --- */
+        .contact-hub {
+            max-width: 600px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hub-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .hub-card:hover { border-color: var(--primary); background: rgba(0,255,136,0.02); }
+
+        .hub-card h3 { font-size: 1.3rem; margin-bottom: 5px; text-transform: uppercase; }
+        .hub-card p { font-size: 0.9rem; color: #888; margin-bottom: 15px; }
+
+        .btn-hub {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-opinion { background: #333; color: white; border: 1px solid #555; }
+        .btn-contact { background: var(--primary); color: #000; box-shadow: 0 0 10px var(--primary-glow); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000; padding: 30px 20px; text-align: center; border-top: var(--border); color: #555; font-size: 0.9rem;
+        }
+
+        .wa-float {
+            position: fixed; bottom: 20px; right: 20px;
+            background: #25D366; color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            z-index: 2000; text-decoration: none; transition: transform 0.3s;
+        }
+        .wa-float:active { transform: scale(0.9); }
+
+        /* --- PANEL ADMIN --- */
+        #admin-modal {
+            display: none; 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 9999;
+            align-items: center; justify-content: center;
+            overflow-y: auto; 
+        }
+        
+        .admin-box {
+            background: #1a1a1a; border: 1px solid var(--primary);
+            padding: 30px; border-radius: 15px; width: 90%; max-width: 400px;
+            text-align: center; position: relative;
+            max-height: 90vh; overflow-y: auto; 
+        }
+        
+        .admin-input, select.admin-input {
+            width: 100%; padding: 10px; margin: 5px 0 15px;
+            background: #333; border: 1px solid #555; color: white;
+            border-radius: 5px; font-size: 0.9rem;
+        }
+
+        .admin-label {
+            color: var(--primary); display: block; text-align: left; 
+            font-size: 0.8rem; font-weight: bold; margin-top: 10px;
+        }
+        
+        .close-modal {
+            position: absolute; top: 10px; right: 15px;
+            color: #ff3366; font-size: 1.5rem; cursor: pointer;
+        }
+        
+        .admin-separator {
+            border-top: 1px solid #444; margin: 15px 0;
+        }
+
+        /* Estilos Lista Admin */
+        .admin-list-item {
+            background: #222; border: 1px solid #444; border-radius: 8px; 
+            padding: 10px; margin-bottom: 10px; display: flex; 
+            justify-content: space-between; align-items: center; text-align: left;
+        }
+        .admin-list-info strong { color: white; font-size: 0.95rem; }
+        .admin-list-info span { color: #888; font-size: 0.75rem; display: block; }
+        .admin-list-actions button {
+            border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; margin-left: 5px; font-size: 0.9rem;
+        }
+        .btn-edit { background: var(--primary); color: #000; }
+        .btn-del { background: #ff3366; color: #fff; }
+
+            /* --- MENU DESLIZANTE --- */
+        #slide-menu {
+            position: fixed; top: 0; left: -300px; width: 280px; height: 100vh;
+            background: #080808; border-right: 1px solid var(--primary);
+            z-index: 2001; transition: left 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); padding: 60px 20px 20px;
+            box-shadow: 5px 0 20px rgba(0,255,136,0.1); overflow-y: auto;
+        }
+        #slide-menu.active { left: 0; }
+        .menu-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 2000; display: none;
+            backdrop-filter: blur(4px);
+        }
+        .menu-overlay.active { display: block; }
+        .menu-title { color: var(--text-sec); font-size: 0.9rem; margin-bottom: 20px; text-transform: uppercase; border-bottom: 1px solid #222; padding-bottom: 10px; letter-spacing: 1px;}
+        .menu-link {
+            display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; padding: 14px 15px;
+            margin-bottom: 10px; border-radius: 8px; font-weight: 600; font-size: 1.1rem;
+            background: rgba(255,255,255,0.03); transition: 0.3s; border: 1px solid transparent;
+        }
+        .menu-link:hover { background: rgba(0,255,136,0.1); color: var(--primary); border-color: var(--primary); transform: translateX(5px); }
+        .close-menu { position: absolute; top: 15px; right: 20px; font-size: 2rem; color: #555; cursor: pointer; transition: 0.3s;}
+        .close-menu:hover { color: #ff3366; transform: scale(1.1); }
+        .hamburger-btn { color: white; font-size: 1.4rem; cursor: pointer; margin-right: 15px; display: flex; align-items: center; transition: 0.3s;}
+        .hamburger-btn:hover { color: var(--primary); }
+
+        /* --- MEJORAS SECCIÓN SOCIO --- */
+        .normas-box {
+            background: rgba(0,0,0,0.4); border: 1px dashed #444;
+            padding: 20px; border-radius: 10px; margin-bottom: 25px; font-size: 0.95rem; color: #ccc;
+        }
+        .normas-box ul { margin-left: 20px; margin-top: 12px; list-style-type: square; }
+        .normas-box li { margin-bottom: 10px; line-height: 1.4; }
+        /* --- INFO SOCIO GRID --- */
+        .socio-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 35px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 25px; }
+        .socio-info-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); padding: 25px 20px; border-radius: 12px; text-align: center; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .socio-info-card:hover { border-color: var(--primary); background: rgba(0,255,136,0.05); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,255,136,0.1); }
+        .socio-info-card i { font-size: 2.2rem; color: var(--primary); margin-bottom: 15px; }
+        .socio-info-card h4 { font-size: 1.15rem; margin-bottom: 10px; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; }
+        .socio-info-card p { font-size: 0.9rem; color: #aaa; line-height: 1.5; }
+        .socio-info-card strong { color: var(--primary); }
+        /* --- NUEVAS ANIMACIONES DE SCROLL Y TÍTULOS --- */
+        .hidden-scroll { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .visible-scroll { opacity: 1 !important; transform: translateY(0) !important; }
+                           .letter-anim { display: inline-block; opacity: 0; transform: translateX(-15px); transition: opacity 1.5s ease-out, transform 1.5s ease-out; white-space: pre; }
+
+        .visible-scroll .letter-anim { opacity: 1; transform: translateX(0); }
+        @keyframes pulse-num { 0% { transform: scale(1); } 50% { transform: scale(1.1); color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); } 100% { transform: scale(1); } }
+        .anim-number { display: inline-block; animation: pulse-num 2s infinite; }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="skeleton-screen">
+        <div class="skeleton-anim sk-header"></div>
+        <div class="skeleton-anim sk-hero-title"></div>
+        <div class="skeleton-anim sk-hero-text"></div>
+        <div class="skeleton-anim sk-hero-text" style="width: 60%"></div>
+        <div class="sk-row">
+            <div class="skeleton-anim sk-card"></div>
+            <div class="skeleton-anim sk-card"></div>
+            <div class="skeleton-anim sk-card"></div>
+        </div>
+        <p style="color:#555; margin-top:20px; font-size:0.8rem;">Cargando Imperio Digital...</p>
+    </div>
+
+    <div id="main-content">
+                <div class="menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+        <div id="slide-menu">
+            <span class="close-menu" onclick="toggleMenu()">&times;</span>
+            <div class="menu-title">¿Qué deseas hacer?</div>
+            <a href="#wrapper-apps-digitales" class="menu-link" onclick="toggleMenu()"><i class="fas fa-mobile-alt"></i> Nuestras Apps</a>
+            <a href="#carousel-social" class="menu-link" onclick="toggleMenu()"><i class="fas fa-users"></i> Comunidad</a>
+            <a href="#servicios" class="menu-link" onclick="toggleMenu()"><i class="fas fa-store"></i> Catálogo Digital</a>
+            <a href="#wrapper-sistemas-desarrollados" class="menu-link" onclick="toggleMenu()"><i class="fas fa-laptop-code"></i> Sistemas Desarrollados</a>
+            <a href="#wrapper-socio" class="menu-link" onclick="toggleMenu()"><i class="fas fa-handshake"></i> Solicitud de Socios</a>
+            <a href="#contacto-hub" class="menu-link" onclick="toggleMenu()"><i class="fas fa-headset"></i> Contacto y Opiniones</a>
+        </div>
+
+          <nav>
+            <div style="display: flex; align-items: center;">
+                <div class="hamburger-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+                <div class="logo"><span id="logo-part-1" style="color:white;">ZONA</span><span id="logo-part-2">TECNO</span></div>
+            </div>
+            <div class="social-nav">
+
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <img src="https://i.ibb.co/VYVgCt2z/1000208341.png" alt="Admin" class="admin-trigger-nav" onclick="abrirAdmin()">
+            </div>
+        </nav>
+
+                       <header class="hero">
+                        <h1 class="hero-title-anim">TODO PARA TU<br><span class="txt-degradado" style="display: inline-block;">MUNDO DIGITAL</span></h1>
+
+            <p id="hero-txt" class="anim-slide-up delay-1">Desde sistemas profesionales hasta tutoriales de mods y tarjetas digitales. Si es tecnología, lo hacemos.</p>
+                        <div style="margin: 10px 0 20px; background: transparent; padding: 20px 10px; text-align: center;">
+                <h4 class="anim-slide-up delay-2" style="color: var(--primary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 10px; font-weight: bold;">Soluciones Digitales Profesionales</h4>
+                <h2 class="hero-title-anim" style="font-size: 2.2rem; line-height: 1.1; margin-bottom: 15px; color: #ffffff; font-weight: 800;">Crea tu página web y empieza a vender <span style="color: var(--primary);">en línea hoy.</span></h2>
+                <p class="anim-slide-up delay-3" style="color: var(--text-sec); font-size: 1.1rem; margin-bottom: 25px; max-width: 600px; margin-left: auto; margin-right: auto;">Nuestros sistemas en línea te permiten crear tu propia plataforma, ofrecer servicios y administrar tu negocio desde un panel. Tu sitio web, listo en minutos.</p>
+                <div class="anim-slide-up delay-4" style="display: flex; justify-content: space-around; border-top: 1px solid #333333; border-bottom: 1px solid #333333; padding: 15px 0; flex-wrap: wrap; gap: 10px;">
+                                      <div><h3 class="anim-number" style="font-size: 1.8rem; margin: 0; color: #ffffff; font-weight: 800;"><span style="color: var(--primary);">+</span><span class="count-up" data-target="119" data-speed="40">0</span></h3><p style="font-size: 0.75rem; color: #888888; letter-spacing: 1px; margin-top: 5px;">PROYECTOS<br>ACTIVOS</p></div>
+                    <div style="border-left: 1px solid #333333; border-right: 1px solid #333333; padding: 0 20px;"><h3 class="anim-number" style="font-size: 1.8rem; margin: 0; color: #ffffff; font-weight: 800;"><span style="color: var(--primary);">+</span>$<span class="count-up" data-target="4.7" data-decimal="1" data-speed="40">0</span>M</h3><p style="font-size: 0.75rem; color: #888888; letter-spacing: 1px; margin-top: 5px;">VENTAS<br>GENERADAS</p></div>
+                    <div><h3 class="anim-number" style="font-size: 1.8rem; margin: 0; color: #ffffff; font-weight: 800;"><span style="color: var(--primary);">+</span><span class="count-up" data-target="1.1" data-decimal="1" data-speed="40">0</span>M</h3><p style="font-size: 0.75rem; color: #888888; letter-spacing: 1px; margin-top: 5px;">CLIENTES<br>SATISFECHOS</p></div>
+
+                </div>
+            </div>
+
+            <h2 class="section-title" id="servicios" style="margin-top: 15px;">TODOS NUESTROS CATÁLOGOS</h2>
+            <div class="neon-vertical-box" style="margin-top: 10px; margin-bottom: 10px;">
+                <p style="text-align: center; color: var(--primary); font-size: 0.85rem; margin-bottom: 10px;">(Da clic en la imagen para ir al sitio)</p>
+                <div class="catalog-carousel" id="carousel-catalogo-digital">
+                    </div>
+                <div class="carrusel-dots" id="dots-catalogo-digital"></div>
+            </div>
+                      
+        </header>
+
+        <div id="wrapper-apps-digitales" style="display: none;">
+            <h2 class="section-title">Nuestras Apps</h2>
+            <div class="neon-vertical-box">
+                <p style="text-align: center; color: var(--primary); font-size: 0.85rem; margin-bottom: 10px;">(Descarga directa de APKs)</p>
+                <div class="catalog-carousel" id="carousel-apps-digitales">
+                    </div>
+                <div class="carrusel-dots" id="dots-apps-digitales"></div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Nuestra Comunidad</h2>
+        <div class="carrusel-wrapper" id="carousel-social">
+            <div class="carrusel-track">
+                <div class="carrusel-slide">
+                    <div class="social-card bg-yt">
+                        <i class="fab fa-youtube"></i>
+                        <h3>ZonaTecno YT</h3>
+                        <p>Tutoriales, Mods y Trucos.</p>
+                        <a href="https://youtube.com" target="_blank" class="social-btn" id="social-yt-link" style="color:#cc0000">Ver Videos</a>
+                    </div>
+                </div>
+                <div class="carrusel-slide">
+                    <div class="social-card bg-wa">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>Canal WhatsApp</h3>
+                        <p>Novedades al instante.</p>
+                        <a href="#" class="social-btn" id="social-wa-link" style="color:#128C7E">Unirme Ahora</a>
+                    </div>
+                </div>
+                <div class="carrusel-slide">
+                    <div class="social-card bg-fb">
+                        <i class="fab fa-facebook"></i>
+                        <h3>FanPage</h3>
+                        <p>Sorteos y comunidad.</p>
+                        <a href="#" class="social-btn" id="social-fb-link" style="color:#1877F2">Seguir</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carrusel-dots"></div>
+        </div>       
+                <div id="wrapper-sistemas-desarrollados">
+            <h2 class="section-title">Sistemas Desarrollados</h2>
+            <p style="text-align: center; color: var(--text-sec); margin-top: -15px; margin-bottom: 20px;">Top 4 sistemas recientes de nuestros clientes </p>
+            <div class="neon-vertical-box">
+                <p style="text-align: center; color: var(--primary); font-size: 0.85rem; margin-bottom: 10px;">(Da clic en la imagen para ir al sitio)</p>
+                <div class="catalog-carousel" id="carousel-sistemas-desarrollados">
+                    </div>
+                <div class="carrusel-dots" id="dots-sistemas-desarrollados"></div>
+            </div>
+        </div>
+                             <div id="wrapper-socio" style="max-width: 800px; margin: 0 auto 60px; padding: 0 20px;">
+            <h2 class="section-title">¡ÚNETE COMO SOCIO OFICIAL!</h2>
+            
+            <button id="btn-unete-socio" class="btn btn-primary" style="display: block; width: 100%; max-width: 300px; margin: 0 auto; font-size: 1.2rem; padding: 15px; text-transform: uppercase;" onclick="document.getElementById('contenido-privado-socio').style.display='block'; this.style.display='none';">Únete como Socio</button>
+            
+            <div id="contenido-privado-socio" style="display: none; margin-top: 30px;">
+                <div class="hub-card" style="text-align: left; padding: 40px 30px; border: 1px solid var(--primary); background: #121212; box-shadow: 0 0 30px rgba(0, 255, 136, 0.08); border-radius: 15px;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px; text-transform: uppercase; text-align: center; font-size: 1.5rem;">Solicita tu Acceso Maestro</h3>
+                    <p style="color: var(--text-sec); font-size: 0.95rem; margin-bottom: 30px; line-height: 1.6; text-align: center;">
+                        Obtén altas comisiones recurrentes y de pago único. Tendrás acceso a tu propio panel de control, catálogo de ventas y arsenal de marketing completo.
+                    </p>
+                                    <div class="socio-info-grid">
+                        <div class="socio-info-card">
+                            <i class="fas fa-hand-holding-usd"></i>
+                            <h4>Dos Tipos de Ingresos</h4>
+                            <p>Genera <strong>Comisiones Únicas</strong> (dinero inmediato) por ventas fijas, y <strong>Comisiones Recurrentes</strong> (ingresos pasivos mes a mes) por las renovaciones de tus clientes.</p>
+                        </div>
+                        <div class="socio-info-card">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <h4>Modo "La Matraca"</h4>
+                            <p>Tu comisión base es del 20%. Pero si logras 12 ventas en 7 días, activas el acelerador y tus ganancias saltan al <strong>30% directo y 10% recurrente</strong>.</p>
+                        </div>
+                        <div class="socio-info-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Tu Panel Maestro</h4>
+                            <p>Monitorea a tus prospectos en 3 Fases. Pide a tus clientes que paguen directamente a nuestras cuentas y cuando la venta se apruebe, <strong>tú retiras tus ganancias directo a tu banco</strong>.</p>
+                        </div>
+                    </div>
+
+                    <form id="form-socio" onsubmit="enviarCorreoSocio(event)">
+                        <label class="admin-label">Nombre Completo:</label>
+                        <input type="text" id="socio-nombre" class="admin-input" required placeholder="Ej: Carlos Mendoza">
+
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 200px;">
+                                <label class="admin-label">País y Ciudad:</label>
+                                <input type="text" id="socio-pais" class="admin-input" required placeholder="Ej: México, CDMX">
+                            </div>
+                            <div style="flex: 1; min-width: 200px;">
+                                <label class="admin-label">Número de WhatsApp:</label>
+                                <input type="tel" id="socio-wa" class="admin-input" required placeholder="+52 ...">
+                            </div>
+                        </div>
+
+                        <label class="admin-label">Nivel de Experiencia:</label>
+                        <select id="socio-exp" class="admin-input" required>
+                            <option value="" disabled selected>Selecciona tu experiencia en ventas/marketing...</option>
+                            <option value="Avanzado">Sí, tengo mucha experiencia</option>
+                            <option value="Intermedio">Tengo conocimientos básicos</option>
+                            <option value="Principiante">No tengo experiencia, pero quiero aprender</option>
+                        </select>
+
+                        <label class="admin-label">Motivo de ingreso:</label>
+                        <textarea id="socio-desc" class="admin-input" rows="3" required placeholder="Cuéntanos tus metas y por qué te interesa colaborar..."></textarea>
+
+                        <div class="normas-box">
+                            <strong style="color: var(--primary); font-size: 1.1rem;"><i class="fas fa-clipboard-list"></i> NORMAS Y COMPROMISOS:</strong>
+                            <ul>
+                                <li><strong>Regla de los 10 Minutos:</strong> Atención rápida y disciplina impecable con los prospectos (Evitar demoras).</li>
+                                <li><strong>Capacitación Obligatoria:</strong> Deberás estudiar los manuales para conocer a fondo el producto.</li>
+                                <li><strong>Transparencia:</strong> Manejo 100% honesto en cobros, reportes financieros y trato al cliente.</li>
+                                <li><strong>Modo Matraca:</strong> Compromiso para mantener un flujo de ventas y maximizar tus ganancias hasta un 30%.</li>
+                            </ul>
+                        </div>
+
+                        <label style="display:flex; align-items:flex-start; gap:15px; margin: 20px 0; cursor:pointer; color: var(--text-main); font-size: 0.95rem; background: rgba(0,255,136,0.05); padding: 15px; border-radius: 8px; border: 1px solid rgba(0,255,136,0.2);">
+                            <input type="checkbox" id="socio-normas" required style="margin-top: 3px; width: 22px; height: 22px; accent-color: var(--primary);">
+                            He leído y acepto cumplir estrictamente las normas, y me comprometo a tomar la capacitación inicial.
+                        </label>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px; font-size: 1.1rem; padding: 15px; text-transform: uppercase;">
+                            <i class="fas fa-paper-plane"></i> Enviar solicitud para Usuario y Contraseña
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-hub" id="contacto-hub">
+                    <div id="wrapper-cuestionario" style="display:none; max-width: 800px; margin: 0 auto 60px; padding: 20px;">
+            <h2 class="section-title">EVALUACIÓN DE INGRESO SOCIO</h2>
+            <div class="hub-card" style="text-align: left; padding: 30px; border: 1px solid var(--primary); background: #121212;">
+                <p style="color: #bbb; margin-bottom: 20px;">Por favor, responde con atención a las siguientes 12 preguntas de la capacitación para validar tu acceso.</p>
+                <form id="form-evaluacion" onsubmit="enviarCuestionario(event)">
+                    
+                    <label class="admin-label">Tu Nombre Completo:</label>
+                    <input type="text" name="c_nombre" class="admin-input" placeholder="Ej: Carlos Mendoza" required>
+                    
+                    <label class="admin-label">WhatsApp de Contacto:</label>
+                    <input type="tel" name="c_wa" class="admin-input" placeholder="+52 ..." required>
+
+                    <div class="admin-separator"></div>
+
+                                        <label class="admin-label">1. ¿Diferencia entre comisión única y recurrente?</label>
+                    <select name="c_p1" class="admin-input" required>
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="A">A) Única es por vender rifas, recurrente por invitar socios.</option>
+                        <option value="B">B) Única es 1 solo pago inmediato, recurrente es ingreso pasivo mes a mes.</option>
+                        <option value="C">C) Única es para el administrador, recurrente es para el socio.</option>
+                    </select>
+
+                    <label class="admin-label">2. Si el plan oficial es $1,200 y tú lo vendes en $1,599, ¿cuánto te quedas?</label>
+                    <select name="c_p2" class="admin-input" required>
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="A">A) Solo me quedo con $399.</option>
+                        <option value="B">B) Me quedo con $639 ($399 de sobreprecio + $240 de comisión base).</option>
+                        <option value="C">C) Solo me quedo con el 20% de $1,599.</option>
+                    </select>
+
+                    <label class="admin-label">3. ¿Cuántas ventas debes lograr en 7 días para el Modo Matraca y a cuánto sube?</label>
+                    <select name="c_p3" class="admin-input" required>
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="A">A) 12 ventas. Sube a 30% directo y 10% recurrente.</option>
+                        <option value="B">B) 10 ventas. Sube a 40% directo y 20% recurrente.</option>
+                        <option value="C">C) 5 ventas. Sube a 50% directo.</option>
+                    </select>
+
+                    <label class="admin-label">4. ¿Quién es la ÚNICA persona autorizada para recibir el pago del cliente final?</label>
+                    <select name="c_p4" class="admin-input" required>
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="A">A) Yo, en mi cuenta personal y luego paso el resto.</option>
+                        <option value="B">B) Cualquiera de los dos puede cobrar.</option>
+                        <option value="C">C) Solo el Administrador en las cuentas oficiales de la empresa.</option>
+                    </select>
+
+                    <label class="admin-label">5. ¿Qué pasa si pasas 2 meses consecutivos sin registrar ventas?</label>
+                    <select name="c_p5" class="admin-input" required>
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="A">A) Me cobran una multa.</option>
+                        <option value="B">B) Mi cuenta de socio será dada de baja del sistema.</option>
+                        <option value="C">C) Solo me bajan la comisión al 5%.</option>
+                    </select>
+
+                    <label class="admin-label">6. ¿Cuál es la promoción que ofreces para el Plan Despegue ($700)?</label>
+                    <select name="c_p6" class="admin-input" required>
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="A">A) $100 de descuento el primer mes.</option>
+                        <option value="B">B) 1 mes adicional completamente gratis.</option>
+                        <option value="C">C) 3 meses gratis.</option>
+                    </select>
+
+                    <label class="admin-label">7. Si vendes Invitaciones por $200, ¿cuántas puede crear el cliente el 1er mes?</label>
+                    <select name="c_p7" class="admin-input" required>
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="A">A) 6 invitaciones.</option>
+                        <option value="B">B) 4 invitaciones.</option>
+                        <option value="C">C) Ilimitadas.</option>
+                    </select>
+
+                    <label class="admin-label">8. ¿Cuáles son los datos a registrar en tu panel ANTES del pago?</label>
+                    <select name="c_p8" class="admin-input" required>
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="A">A) Nombre y edad.</option>
+                        <option value="B">B) Solo el correo y si quiere dominio.</option>
+                        <option value="C">C) Nombre titular, WhatsApp exacto, datos del proyecto y Precio Final.</option>
+                    </select>
+
+                    <label class="admin-label">9. ¿Qué hacer si la venta lleva más de 10 min en Fase 1 - Pendiente?</label>
+                    <select name="c_p9" class="admin-input" required>
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="A">A) Presionar el botón rojo de alerta y enviarle el texto al administrador.</option>
+                        <option value="B">B) Cobrarle yo mismo para no perder la venta.</option>
+                        <option value="C">C) Esperar al día siguiente.</option>
+                    </select>
+
+                    <label class="admin-label">10. ¿De qué color debe estar tu saldo para retirar a tu banco?</label>
+                    <select name="c_p10" class="admin-input" required>
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="A">A) Naranja (Comisiones pendientes).</option>
+                        <option value="B">B) Azul (En revisión).</option>
+                        <option value="C">C) Verde (Saldo Disponible Fase 3).</option>
+                    </select>
+
+
+                    <label class="admin-label">11. Correo electrónico y contraseña deseados (Ej: juan@gmail.com / Juan123):</label>
+                    <input type="text" name="c_cred" class="admin-input" required>
+
+                    <label class="admin-label">12. ¿Aceptas los términos y condiciones y el no cobrar a clientes por fuera? (Sí/No):</label>
+                    <input type="text" name="c_terms" class="admin-input" required>
+
+                    <button type="submit" id="btn-enviar-cuest" class="btn btn-primary" style="width:100%; margin-top:20px; font-size:1.1rem; text-transform:uppercase;">ENVIAR EVALUACIÓN</button>
+                </form>
+            </div>
+        </div>
+
+            <div class="hub-card opinion">
+                <h3 style="color: #fff;">¿Qué opinas?</h3>
+                <p>Danos una referencia, tu opinión nos ayuda a crecer.</p>
+                <button onclick="pedirInfo('Opinion')" class="btn-hub btn-opinion">
+                    <i class="fas fa-star" style="color: gold;"></i> Dejar Opinión
+                </button>
+            </div>
+
+            <div class="hub-card contact">
+                <h3 style="color: var(--primary);">Atención Inmediata</h3>
+                <p>¿Dudas o cotizaciones? Escríbenos directo.</p>
+                <button onclick="pedirInfo('ContactoDirecto')" class="btn-hub btn-contact">
+                    <i class="fab fa-whatsapp"></i> Contactar WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 ZONATECNO. Todos los derechos reservados.</p>
+            <p style="margin-top:10px; opacity:0.5;">Desarrollado por ZONATECNO TEAM</p>
+        </footer>
+
+        <a href="javascript:void(0)" onclick="pedirInfo('General')" class="wa-float">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <div id="admin-modal">
+        <div class="admin-box" id="login-view">
+            <span class="close-modal" onclick="cerrarAdmin()">×</span>
+            <h3 style="color:var(--primary); margin-bottom:15px;">ACCESO ZONATECNO</h3>
+            <input type="email" id="admin-user" class="admin-input" placeholder="Tu correo de Firebase">
+            <input type="password" id="admin-pass" class="admin-input" placeholder="Tu contraseña">
+            <button onclick="validarAcceso()" class="btn btn-primary" style="width:100%; margin-top:10px;">ENTRAR</button>
+            <p id="login-msg" style="color:red; margin-top:10px; font-size:0.8rem;"></p>
+        </div>
+
+        <div class="admin-box" id="admin-panel-view" style="display:none;">
+            <span class="close-modal" onclick="cerrarAdmin()">×</span>
+            <h3 style="color:var(--primary);">EDITOR DE CONTENIDO</h3>
+            <p style="color:#888; font-size:0.8rem; margin-bottom:15px;">Modifica los enlaces, textos y contacto</p>
+
+            <button onclick="abrirPublicarCatalogo()" class="btn btn-outline" style="width:100%; margin-bottom:15px; border-color:var(--primary); color:var(--primary);">NUEVO MÓDULO (CATÁLOGO/SISTEMA)</button>
+                        <button onclick="copiarLinkCuestionario()" class="btn btn-outline" style="width:100%; margin-bottom:10px; border-color:#fff; color:#fff;"><i class="fas fa-link"></i> COPIAR LINK DE EVALUACIÓN</button>
+            <button onclick="abrirRespuestasCuestionario()" class="btn btn-outline" style="width:100%; margin-bottom:15px; border-color:#00ff88; background: rgba(0,255,136,0.1); color:#00ff88;"><i class="fas fa-list"></i> VER EVALUACIONES RECIBIDAS</button>
+
+            <div class="admin-separator"></div>
+            <h4 style="color:white; text-align:left; margin-bottom:10px;">GESTIONAR MÓDULOS PUBLICADOS</h4>
+            <div id="admin-modules-list" style="max-height: 250px; overflow-y: auto; margin-bottom: 15px; padding-right:5px;">
+                </div>
+
+            <div class="admin-separator"></div>
+            <h4 style="color:white; text-align:left; margin-bottom:5px;">CONFIGURACIÓN GENERAL</h4>
+
+            <label class="admin-label">Logo Parte 1 (Ej: ZONA):</label>
+            <input type="text" id="edit-logo1" class="admin-input">
+            
+            <label class="admin-label">Logo Parte 2 (Ej: TECNO):</label>
+            <input type="text" id="edit-logo2" class="admin-input">
+
+            <label class="admin-label">Descripción Hero:</label>
+            <textarea id="edit-hero-desc" class="admin-input" rows="3"></textarea>
+
+            <label class="admin-label">Número de WhatsApp (Sin +):</label>
+            <input type="text" id="edit-phone" class="admin-input" placeholder="Ej: 529518406318">
+
+            <label class="admin-label" style="display:flex; align-items:center; gap:10px; margin-top:15px; cursor:pointer;">
+                <input type="checkbox" id="edit-show-sistemas" style="width:18px; height:18px;">
+                Mostrar sección "Sistemas Desarrollados"
+            </label>
+
+            <div class="admin-separator"></div>
+            <h4 style="color:white; text-align:left; margin-bottom:5px;">REDES SOCIALES (Links)</h4>
+            
+            <label class="admin-label">YouTube Link:</label>
+            <input type="text" id="edit-yt" class="admin-input">
+            
+            <label class="admin-label">WhatsApp Channel Link:</label>
+            <input type="text" id="edit-wa" class="admin-input">
+            
+            <label class="admin-label">Facebook Link:</label>
+            <input type="text" id="edit-fb" class="admin-input">
+
+            <button onclick="guardarFirebase()" class="btn btn-primary" style="width:100%; margin-top:15px;">GUARDAR CAMBIOS GENERALES</button>
+            <button onclick="cerrarSesion()" class="btn btn-outline" style="width:100%; margin-top:10px;">CERRAR SESIÓN</button>
+        </div>
+
+        <div class="admin-box" id="publicar-catalogo-view" style="display:none;">
+            <span class="close-modal" onclick="cerrarAdmin()">×</span>
+            <h3 id="pub-title" style="color:var(--primary); margin-bottom:15px;">PUBLICAR MÓDULO</h3>
+            
+                        <label class="admin-label">Sección de destino:</label>
+            <select id="pub-seccion" class="admin-input">
+                <option value="catalogo_lista">Catálogo Digital</option>
+                <option value="sistemas_lista">Sistemas Desarrollados</option>
+                <option value="apps_lista">Nuestras Apps (APKs)</option>
+            </select>
+
+
+            <label class="admin-label">Nombre del elemento:</label>
+            <input type="text" id="pub-nombre" class="admin-input" placeholder="Ej: Sistema de Rifas">
+
+            <label class="admin-label">Descripción corta:</label>
+            <input type="text" id="pub-desc" class="admin-input">
+
+            <label class="admin-label">Link de Imagen:</label>
+            <input type="text" id="pub-img" class="admin-input" placeholder="Direct link (ej: https://i.ibb.co/.../img.png)">
+
+            <label class="admin-label">Link del Sistema (Redirección al hacer clic):</label>
+            <input type="text" id="pub-link" class="admin-input" placeholder="https://...">
+
+            <button id="pub-btn" onclick="guardarNuevoItem()" class="btn btn-primary" style="width:100%; margin-top:15px;">GUARDAR PUBLICACIÓN</button>
+            <button onclick="volverAdminPanel()" class="btn btn-outline" style="width:100%; margin-top:10px;">VOLVER</button>
+            <p id="pub-msg" style="color:var(--primary); margin-top:10px; font-size:0.8rem;"></p>
+        </div>
+                <div class="admin-box" id="admin-respuestas-view" style="display:none; max-width: 700px; width: 95%;">
+            <span class="close-modal" onclick="cerrarAdmin()">×</span>
+            <h3 style="color:var(--primary); margin-bottom:15px;">EVALUACIONES DE SOCIOS</h3>
+            <button onclick="volverAdminPanelDesdeRespuestas()" class="btn btn-outline" style="width:100%; margin-bottom:15px;">VOLVER AL PANEL</button>
+            <div id="lista-respuestas-socios" style="text-align: left; max-height: 60vh; overflow-y: auto;">
+                <p style="color:#888; text-align:center;">Cargando respuestas...</p>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        // Variable global para el teléfono
+        window.globalPhone = "529518406318";
+
+        function pedirInfo(servicio) {
+            let mensaje = "";
+            if(servicio === 'Invitaciones') {
+                mensaje = "Hola ZONATECNO, me interesan las *Invitaciones Digitales*.";
+            } else if (servicio === 'Codigos Amor') {
+                mensaje = "Hola, quiero saber más sobre los *Códigos de Amor*.";
+            } else if (servicio === 'Desarrollo Web') {
+                mensaje = "Hola ZONATECNO, quiero cotizar un *Desarrollo Web*.";
+            } else if (servicio === 'Opinion') {
+                mensaje = "Hola ZONATECNO, me gustaría dejar una *Opinión/Referencia* sobre sus servicios: ";
+            } else if (servicio === 'ContactoDirecto') {
+                mensaje = "Hola, necesito atención personalizada.";
+            } else {
+                // Maneja los servicios dinámicos del catálogo y sistemas
+                mensaje = "Hola ZONATECNO, me interesa información sobre: *" + servicio + "*.";
+            }
+            window.open(`https://wa.me/${window.globalPhone}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
+               function toggleMenu() {
+            const menu = document.getElementById('slide-menu');
+            const overlay = document.getElementById('menu-overlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+                function enviarCorreoSocio(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('socio-nombre').value;
+            const pais = document.getElementById('socio-pais').value;
+            const wa = document.getElementById('socio-wa').value;
+            const exp = document.getElementById('socio-exp').value;
+            const desc = document.getElementById('socio-desc').value;
+            const normas = document.getElementById('socio-normas').checked ? "Sí, compromisos aceptados" : "No";
+
+            const mensajeSocio = 
+                "🚀 *NUEVA SOLICITUD DE SOCIO VIP*\n\n" +
+                "Hola ZonaTecno, quiero solicitar mi Acceso Maestro:\n\n" +
+                "👤 *Nombre:* " + nombre + "\n" +
+                "🌍 *País/Ciudad:* " + pais + "\n" +
+                "📱 *WhatsApp de contacto:* " + wa + "\n" +
+                "📈 *Experiencia:* " + exp + "\n\n" +
+                "💬 *Motivo de ingreso:*\n" + desc + "\n\n" +
+                "✅ *Normas y Capacitación:* " + normas + "\n\n" +
+                "Espero su respuesta para la creación de mi usuario y contraseña.";
+
+            window.open(`https://wa.me/${window.globalPhone}?text=${encodeURIComponent(mensajeSocio)}`, '_blank');
+        }
+
+
+        // --- CARRUSELES CLÁSICOS ---
+        function initCarousel(id) {
+            const wrapper = document.getElementById(id);
+            if(!wrapper) return;
+            const track = wrapper.querySelector('.carrusel-track');
+            const slides = wrapper.querySelectorAll('.carrusel-slide');
+            const dotsContainer = wrapper.querySelector('.carrusel-dots');
+            if(!track || !slides.length || !dotsContainer) return;
+            
+                        let index = 0;
+            let interval;
+            
+            dotsContainer.innerHTML = '';
+
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            });
+            
+            const firstClone = slides[0].cloneNode(true);
+            track.appendChild(firstClone);
+            
+            const dots = dotsContainer.querySelectorAll('.dot');
+            
+            function updateSlide() {
+                track.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach(d => d.classList.remove('active'));
+                if(dots[index % slides.length]) dots[index % slides.length].classList.add('active');
+            }
+            
+                        function nextSlide() {
+                index++;
+                track.style.transition = 'transform 2s linear';
+                updateSlide();
+
+                if (index === slides.length) {
+                    setTimeout(() => {
+                        track.style.transition = 'none';
+                        index = 0;
+                        track.style.transform = `translateX(0)`;
+                    }, 2000);
+                }
+            }
+            
+            function goToSlide(i) {
+                index = i;
+                track.style.transition = 'transform 0.5s ease-in-out';
+                updateSlide();
+                resetTimer();
+            }
+
+            function startTimer() {
+                interval = setInterval(nextSlide, 2000);
+            }
+
+            function resetTimer() {
+                if(interval) clearInterval(interval);
+                startTimer();
+            }
+            resetTimer(); 
+        }
+
+        // --- FUNCIÓN PARA ANIMAR NÚMEROS ESTADÍSTICOS ---
+        function animarNumeros() {
+            const contadores = document.querySelectorAll('.count-up');
+            contadores.forEach(contador => {
+                const target = parseFloat(contador.getAttribute('data-target'));
+                const isDecimal = contador.hasAttribute('data-decimal');
+                const speed = parseInt(contador.getAttribute('data-speed')) || 40;
+                const inc = target / speed;
+                let current = 0;
+
+                const updateCount = () => {
+                    current += inc;
+                    if (current < target) {
+                        contador.innerText = isDecimal ? current.toFixed(1) : Math.ceil(current);
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        contador.innerText = target;
+                    }
+                };
+                setTimeout(updateCount, 1200); // Esperar a que termine la animación visual del texto
+            });
+        }
+        
+        // Arrancamos el contador de números
+        window.addEventListener('DOMContentLoaded', animarNumeros);
+               function iniciarAnimacionesScroll() {
+            function aplicarLetras(elemento) {
+                if (elemento.classList.contains('anim-applied')) return;
+                elemento.classList.add('anim-applied', 'hidden-scroll');
+                
+                const nodes = Array.from(elemento.childNodes);
+                elemento.innerHTML = '';
+                let delayCount = 0;
+
+                function processNode(node, parent) {
+                    if (node.nodeType === 3) { 
+                        const text = node.textContent;
+                        const chunks = text.match(/(\S+|\s+)/g) || [];
+                        chunks.forEach(chunk => {
+                            if (chunk.trim() === '') {
+                                parent.appendChild(document.createTextNode(chunk));
+                            } else {
+                                const wordSpan = document.createElement('span');
+                                wordSpan.style.display = 'inline-block';
+                                wordSpan.style.whiteSpace = 'nowrap';
+                                chunk.split('').forEach(char => {
+                                                                                                                                              const charSpan = document.createElement('span');
+                                    charSpan.textContent = char;
+                                    charSpan.className = 'letter-anim';
+                                    charSpan.style.transitionDelay = `${delayCount * 0.15}s`;
+                                    wordSpan.appendChild(charSpan);
+                                    delayCount++;
+
+                                });
+                                parent.appendChild(wordSpan);
+                            }
+                        });
+                    } else if (node.nodeType === 1) { 
+                        const clone = node.cloneNode(false);
+                        clone.classList.remove('anim-slide-up', 'delay-1', 'delay-2', 'delay-3', 'anim-fade-in');
+                        parent.appendChild(clone);
+                        Array.from(node.childNodes).forEach(child => processNode(child, clone));
+                    }
+                }
+                nodes.forEach(n => processNode(n, elemento));
+            }
+
+                        document.querySelectorAll('.section-title, .hero-title-anim').forEach(title => {
+                aplicarLetras(title);
+            });
+                        
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible-scroll');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+                                    document.querySelectorAll('.section-title, .neon-vertical-box, .hub-card, .socio-info-card, .carrusel-wrapper, .hero h1, .hero h2, .hero p, .hero h4, .hero .delay-4').forEach(el => {
+                if (!el.classList.contains('hidden-scroll')) {
+                    el.classList.add('hidden-scroll');
+                }
+                observer.observe(el);
+            });
+
+        }
+
+                // --- NUEVOS CARRUSELES NEÓN (AUTO-SCROLL Y TÁCTIL) ---
+        function initNeonCarousel(id, dotsId) {
+            const container = document.getElementById(id);
+            const dotsContainer = document.getElementById(dotsId);
+            if(!container || !dotsContainer) return;
+
+            let interval;
+                       function startTimer() {
+                interval = setInterval(() => {
+                    const itemsList = container.querySelectorAll('.catalog-item');
+                    if(itemsList.length > 0) {
+                        container.scrollLeft += 1;
+                        if (Math.ceil(container.scrollLeft + container.clientWidth) >= container.scrollWidth - 2) {
+                            const first = itemsList[0];
+                            container.appendChild(first);
+                            container.scrollLeft -= first.offsetWidth;
+                        }
+                    }
+                }, 20);
+            }                       
+               
+            function resetTimer() {
+                if(interval) clearInterval(interval);
+                startTimer();
+            }
+
+            function updateDots() {
+                const items = container.querySelectorAll('.catalog-item');
+                const dots = dotsContainer.querySelectorAll('.dot');
+                if(items.length === 0 || dots.length === 0) return;
+                
+                let centerPos = container.scrollLeft + container.clientWidth / 2;
+                let index = 0;
+                let minDiff = Infinity;
+                items.forEach((item, i) => {
+                    let itemCenter = item.offsetLeft + (item.offsetWidth / 2);
+                    let diff = Math.abs(centerPos - itemCenter);
+                    if(diff < minDiff) {
+                        minDiff = diff;
+                        index = i;
+                    }
+                });
+
+                               dots.forEach(d => d.classList.remove('active'));
+                items.forEach(i => i.classList.remove('active-item'));
+                
+                                if(items[index]) {
+                    items[index].classList.add('active-item');
+                    const origIdx = items[index].getAttribute('data-index');
+                    if(origIdx && dots[origIdx]) dots[origIdx].classList.add('active');
+                }
+            }
+            
+            container.addEventListener('scroll', updateDots);
+            container.addEventListener('touchstart', () => { if(interval) clearInterval(interval); }, {passive: true});
+            container.addEventListener('touchend', resetTimer, {passive: true});
+
+            setTimeout(updateDots, 100);
+            resetTimer();
+        }
+
+
+        // --- RENDERIZADO DINÁMICO DE CATÁLOGOS ---
+        function renderCatalogoList(containerId, dotsId, listData) {
+            const container = document.getElementById(containerId);
+            const dotsContainer = document.getElementById(dotsId);
+            if(!container || !dotsContainer) return;
+
+            container.innerHTML = '';
+            dotsContainer.innerHTML = '';
+
+            if(!listData) {
+                container.innerHTML = '<p style="color:#888; text-align:center; padding:20px; width:100%;">Aún no hay elementos publicados.</p>';
+                return;
+            }
+
+            const items = Object.values(listData);
+            items.forEach((item, index) => {
+                               const div = document.createElement('div');
+                div.className = 'catalog-item';
+                div.setAttribute('data-index', index);
+                
+                                let buttonHtml = '';
+
+                if (containerId === 'carousel-sistemas-desarrollados') {
+                    buttonHtml = `<button class="btn btn-outline" style="width:100%; font-size:0.9rem; padding:10px; font-weight:bold;" onclick="window.open('${item.link}', '_blank')">Visitar Sitio Web</button>`;
+                } else if (containerId === 'carousel-apps-digitales') {
+                    buttonHtml = `<button class="btn btn-primary" style="width:100%; font-size:0.9rem; padding:10px; font-weight:bold; color:#000;" onclick="window.open('${item.link}', '_blank')"><i class="fas fa-download"></i> Descargar APK</button>`;
+                } else {
+                    buttonHtml = `<button class="btn btn-outline" style="width:100%; font-size:0.9rem; padding:10px; font-weight:bold;" onclick="pedirInfo('Consultar precio: ${item.nombre}')">Consultar Precios</button>`;
+                }
+               div.innerHTML = `
+                    <h3 class="catalog-title" style="margin-bottom: 15px;">${item.nombre}</h3>
+                    <img src="${item.img}" class="catalog-img" onclick="window.open('${item.link}', '_blank')" alt="${item.nombre}" title="Clic para ir al sistema" style="margin-bottom: 10px;">
+                    ${buttonHtml}
+                `;
+                               
+                container.appendChild(div);
+
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if(index === 0) dot.classList.add('active');
+                                dot.onclick = () => {
+                    container.scrollTo({ left: div.offsetLeft - (container.clientWidth / 2) + (div.offsetWidth / 2), behavior: 'smooth' });
+                };
+
+                dotsContainer.appendChild(dot);
+            });
+            
+            initNeonCarousel(containerId, dotsId);
+        }
+                
+               // --- LOGICA DE CUESTIONARIO ---
+        window.activarModoCuestionario = function() {
+            document.querySelector('.hero').style.display = 'none';
+            if(document.getElementById('wrapper-apps-digitales')) document.getElementById('wrapper-apps-digitales').style.display = 'none';
+            document.getElementById('carousel-social').style.display = 'none';
+            document.getElementById('servicios').style.display = 'none';
+            
+            // Ocultar títulos sueltos que no sean el del cuestionario
+            document.querySelectorAll('.section-title').forEach(el => {
+                if(el.innerText !== "EVALUACIÓN DE INGRESO SOCIO") el.style.display = 'none';
+            });
+
+            const cajasNeon = document.querySelectorAll('.neon-vertical-box');
+            cajasNeon.forEach(c => c.style.display = 'none');
+            if(document.getElementById('wrapper-sistemas-desarrollados')) document.getElementById('wrapper-sistemas-desarrollados').style.display = 'none';
+            document.getElementById('wrapper-socio').style.display = 'none';
+            
+            // Ocultar solo las tarjetas de contacto, sin ocultar el contenedor padre
+            const opinionCard = document.querySelector('.hub-card.opinion');
+            const contactCard = document.querySelector('.hub-card.contact');
+            if(opinionCard) opinionCard.style.display = 'none';
+            if(contactCard) contactCard.style.display = 'none';
+            
+            const cuestionario = document.getElementById('wrapper-cuestionario');
+            if(cuestionario) cuestionario.style.display = 'block';
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if(window.location.hash === '#cuestionario') {
+                window.activarModoCuestionario();
+            }
+        });
+
+        window.copiarLinkCuestionario = function() {
+            const url = window.location.href.split('#')[0] + '#cuestionario';
+            navigator.clipboard.writeText(url).then(() => {
+                alert("¡Link copiado con éxito!\n\nEnvíalo a tu prospecto para que llene la evaluación:\n" + url);
+            });
+        }
+
+        window.abrirRespuestasCuestionario = function() {
+            document.getElementById('admin-panel-view').style.display = 'none';
+            document.getElementById('admin-respuestas-view').style.display = 'block';
+        }
+
+        window.volverAdminPanelDesdeRespuestas = function() {
+            document.getElementById('admin-respuestas-view').style.display = 'none';
+            document.getElementById('admin-panel-view').style.display = 'block';
+        }
+
+                window.enviarCuestionario = function(event) {
+            event.preventDefault();
+            const f = event.target;
+            
+            const respuestasUsuario = {
+                p1: f.c_p1.value, p2: f.c_p2.value, p3: f.c_p3.value, p4: f.c_p4.value, p5: f.c_p5.value,
+                p6: f.c_p6.value, p7: f.c_p7.value, p8: f.c_p8.value, p9: f.c_p9.value, p10: f.c_p10.value
+            };
+            
+            const correctas = { p1: 'B', p2: 'B', p3: 'A', p4: 'C', p5: 'B', p6: 'B', p7: 'A', p8: 'C', p9: 'A', p10: 'C' };
+            let puntaje = 0;
+            const calificacion = {};
+
+            for (let i = 1; i <= 10; i++) {
+                let key = 'p' + i;
+                if (respuestasUsuario[key] === correctas[key]) {
+                    puntaje++;
+                    calificacion[key] = respuestasUsuario[key] + " ✅";
+                } else {
+                    calificacion[key] = respuestasUsuario[key] + " ❌ (Correcta era: " + correctas[key] + ")";
+                }
+            }
+
+            const payload = {
+                nombre: f.c_nombre.value,
+                whatsapp: f.c_wa.value,
+                fecha: new Date().toLocaleString(),
+                puntaje: puntaje,
+                respuestas: calificacion,
+                credenciales: f.c_cred.value, 
+                terminos: f.c_terms.value
+            };
+            
+            document.getElementById('btn-enviar-cuest').innerText = "ENVIANDO...";
+            document.getElementById('btn-enviar-cuest').disabled = true;
+            
+            if(window.guardarRespuestasFirebase) {
+                window.guardarRespuestasFirebase(payload);
+            }
+        }
+
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCHWAndZjNBqu4V260nrxKyzFtxExnpCOI",
+            authDomain: "zonatecno-c34ab.firebaseapp.com",
+            databaseURL: "https://zonatecno-c34ab-default-rtdb.firebaseio.com",
+            projectId: "zonatecno-c34ab",
+            storageBucket: "zonatecno-c34ab.firebasestorage.app",
+            messagingSenderId: "1037292030188",
+            appId: "1:1037292030188:web:ca40e911a12e660370fdc9"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const contentRef = ref(db, 'contenido_sitio');
+
+        let globalSiteData = {};
+        let currentEditId = null;
+        let currentEditSeccion = null;
+
+        // --- LÓGICA DE CARGA DE DATOS AL INICIAR ---
+        onValue(contentRef, (snapshot) => {
+            const data = snapshot.val();
+            
+            if (data) {
+                globalSiteData = data;
+                
+                               // General
+                if(data.general) {
+                    if(data.general.logo1) document.getElementById('logo-part-1').innerText = data.general.logo1;
+                    if(data.general.logo2) document.getElementById('logo-part-2').innerText = data.general.logo2;
+                    if(data.general.heroDesc) document.getElementById('hero-txt').innerText = data.general.heroDesc;
+                    if(data.general.phone) window.globalPhone = data.general.phone;
+                    
+                    const wrapperSistemas = document.getElementById('wrapper-sistemas-desarrollados');
+                    if(wrapperSistemas) {
+                        wrapperSistemas.style.display = (data.general.showSistemas === false) ? 'none' : 'block';
+                    }
+                }
+
+                // Social
+                if(data.social) {
+                    if(data.social.yt) document.getElementById('social-yt-link').href = data.social.yt;
+                    if(data.social.wa) document.getElementById('social-wa-link').href = data.social.wa;
+                    if(data.social.fb) document.getElementById('social-fb-link').href = data.social.fb;
+                }
+
+                               // Generar los nuevos módulos dinámicos
+                renderCatalogoList('carousel-catalogo-digital', 'dots-catalogo-digital', data.catalogo_lista);
+                renderCatalogoList('carousel-sistemas-desarrollados', 'dots-sistemas-desarrollados', data.sistemas_lista);
+                renderCatalogoList('carousel-apps-digitales', 'dots-apps-digitales', data.apps_lista);
+                
+                const wrapperApps = document.getElementById('wrapper-apps-digitales');
+                if(wrapperApps) {
+                    wrapperApps.style.display = (data.apps_lista && Object.keys(data.apps_lista).length > 0) ? 'block' : 'none';
+                }
+                
+                // Actualizar lista en panel admin
+                renderAdminList(data);
+
+            }
+
+            // --- OCULTAR SKELETON Y MOSTRAR SITIO ---
+            const skeleton = document.getElementById('skeleton-screen');
+            const content = document.getElementById('main-content');
+            
+                        if(skeleton && content && skeleton.style.display !== 'none') {
+                skeleton.style.display = 'none';
+                content.style.opacity = '1';
+                initCarousel('carousel-social');
+                if (typeof iniciarAnimacionesScroll === 'function') iniciarAnimacionesScroll();
+            }
+
+                        if(window.location.hash === '#cuestionario') {
+                window.activarModoCuestionario();
+            }
+
+        });
+
+        // --- FUNCIONES DEL ADMIN ---
+        window.renderAdminList = function(data) {
+            const listContainer = document.getElementById('admin-modules-list');
+            if(!listContainer) return;
+            listContainer.innerHTML = '';
+            
+            const addItems = (lista, seccionName, seccionDb) => {
+                if(lista) {
+                    Object.keys(lista).forEach(key => {
+                        const item = lista[key];
+                        const div = document.createElement('div');
+                        div.className = 'admin-list-item';
+                        div.innerHTML = `
+                            <div class="admin-list-info">
+                                <strong>${item.nombre}</strong>
+                                <span>${seccionName}</span>
+                            </div>
+                            <div class="admin-list-actions">
+                                <button class="btn-edit" onclick="editarItem('${key}', '${seccionDb}')" title="Editar"><i class="fas fa-edit"></i></button>
+                                <button class="btn-del" onclick="eliminarItem('${key}', '${seccionDb}')" title="Eliminar"><i class="fas fa-trash"></i></button>
+                            </div>
+                        `;
+                        listContainer.appendChild(div);
+                    });
+                }
+            };
+
+                        addItems(data.catalogo_lista, 'Catálogo Digital', 'catalogo_lista');
+            addItems(data.sistemas_lista, 'Sistemas Desarrollados', 'sistemas_lista');
+            addItems(data.apps_lista, 'Nuestras Apps', 'apps_lista');
+            
+            if(listContainer.innerHTML === '') {
+
+                listContainer.innerHTML = '<p style="color:#888; font-size:0.8rem; text-align:center;">No hay módulos publicados.</p>';
+            }
+        }
+
+        window.abrirAdmin = function() {
+            document.getElementById('admin-modal').style.display = 'flex';
+        }
+
+        window.cerrarAdmin = function() {
+            document.getElementById('admin-modal').style.display = 'none';
+            document.getElementById('login-msg').innerText = "";
+            document.getElementById('pub-msg').innerText = "";
+        }
+
+        window.validarAcceso = function() {
+            const u = document.getElementById('admin-user').value.trim();
+            const p = document.getElementById('admin-pass').value.trim();
+            const msg = document.getElementById('login-msg');
+
+            if(u !== "" && p !== "") {
+                document.getElementById('login-view').style.display = 'none';
+                document.getElementById('admin-panel-view').style.display = 'block';
+                document.getElementById('publicar-catalogo-view').style.display = 'none';
+                
+                // Cargar valores al Panel
+                document.getElementById('edit-logo1').value = document.getElementById('logo-part-1').innerText;
+                document.getElementById('edit-logo2').value = document.getElementById('logo-part-2').innerText;
+                document.getElementById('edit-hero-desc').value = document.getElementById('hero-txt').innerText;
+                document.getElementById('edit-phone').value = window.globalPhone;
+
+                document.getElementById('edit-show-sistemas').checked = (globalSiteData && globalSiteData.general && globalSiteData.general.showSistemas !== false);
+
+                document.getElementById('edit-yt').value = document.getElementById('social-yt-link').href;
+                document.getElementById('edit-wa').value = document.getElementById('social-wa-link').href;
+                document.getElementById('edit-fb').value = document.getElementById('social-fb-link').href;
+
+            } else {
+                msg.innerText = "Por favor, ingresa tus datos de acceso.";
+            }
+        }
+
+        window.cerrarSesion = function() {
+            document.getElementById('admin-user').value = "";
+            document.getElementById('admin-pass').value = "";
+            document.getElementById('admin-panel-view').style.display = 'none';
+            document.getElementById('publicar-catalogo-view').style.display = 'none';
+            document.getElementById('login-view').style.display = 'block';
+            cerrarAdmin();
+        }
+
+        window.guardarFirebase = function() {
+            const updates = {};
+            
+                        updates['/contenido_sitio/general'] = {
+                logo1: document.getElementById('edit-logo1').value,
+                logo2: document.getElementById('edit-logo2').value,
+                heroDesc: document.getElementById('edit-hero-desc').value,
+                phone: document.getElementById('edit-phone').value,
+                showSistemas: document.getElementById('edit-show-sistemas').checked
+            };
+
+            
+            updates['/contenido_sitio/social'] = {
+                yt: document.getElementById('edit-yt').value,
+                wa: document.getElementById('edit-wa').value,
+                fb: document.getElementById('edit-fb').value
+            };
+
+            update(ref(db), updates)
+                .then(() => {
+                    alert("¡Cambios guardados en la Nube correctamente!");
+                    cerrarAdmin();
+                })
+                .catch((error) => {
+                    alert("Error al guardar: " + error.message);
+                });
+        }
+
+        // --- FUNCIONES PARA PUBLICAR, EDITAR Y ELIMINAR ELEMENTOS ---
+        window.abrirPublicarCatalogo = function() {
+            currentEditId = null;
+            currentEditSeccion = null;
+            document.getElementById('pub-title').innerText = "PUBLICAR MÓDULO";
+            document.getElementById('pub-btn').innerText = "GUARDAR PUBLICACIÓN";
+            
+            document.getElementById('pub-nombre').value = '';
+            document.getElementById('pub-desc').value = '';
+            document.getElementById('pub-img').value = '';
+            document.getElementById('pub-link').value = '';
+            
+            document.getElementById('admin-panel-view').style.display = 'none';
+            document.getElementById('publicar-catalogo-view').style.display = 'block';
+            document.getElementById('pub-msg').innerText = "";
+        }
+
+        window.editarItem = function(id, seccion) {
+            currentEditId = id;
+            currentEditSeccion = seccion;
+            const item = globalSiteData[seccion][id];
+            
+            document.getElementById('pub-title').innerText = "EDITAR MÓDULO";
+            document.getElementById('pub-btn').innerText = "GUARDAR CAMBIOS";
+            document.getElementById('pub-seccion').value = seccion;
+            document.getElementById('pub-nombre').value = item.nombre;
+            document.getElementById('pub-desc').value = item.desc;
+            document.getElementById('pub-img').value = item.img;
+            document.getElementById('pub-link').value = item.link;
+
+            document.getElementById('admin-panel-view').style.display = 'none';
+            document.getElementById('publicar-catalogo-view').style.display = 'block';
+            document.getElementById('pub-msg').innerText = "";
+        }
+
+        window.eliminarItem = function(id, seccion) {
+            if(confirm("¿Estás seguro de que deseas eliminar este módulo permanentemente?")) {
+                remove(ref(db, `contenido_sitio/${seccion}/${id}`))
+                    .then(() => {
+                        alert("Módulo eliminado correctamente.");
+                    })
+                    .catch((error) => {
+                        alert("Error al eliminar: " + error.message);
+                    });
+            }
+        }
+
+        window.volverAdminPanel = function() {
+            document.getElementById('publicar-catalogo-view').style.display = 'none';
+            document.getElementById('admin-panel-view').style.display = 'block';
+        }
+
+        window.guardarNuevoItem = function() {
+            const seccion = document.getElementById('pub-seccion').value;
+            const nombre = document.getElementById('pub-nombre').value.trim();
+            const desc = document.getElementById('pub-desc').value.trim();
+            const img = document.getElementById('pub-img').value.trim();
+            const link = document.getElementById('pub-link').value.trim();
+            const msg = document.getElementById('pub-msg');
+
+            if(!nombre || !desc || !img || !link) {
+                msg.style.color = "red";
+                msg.innerText = "Completa todos los campos obligatorios.";
+                return;
+            }
+
+            msg.style.color = "var(--primary)";
+            msg.innerText = "Guardando...";
+
+            let itemRef;
+            
+            if (currentEditId) {
+                // Modo Edición
+                if (currentEditSeccion !== seccion) {
+                    // Si el usuario cambió la categoría (ej: de Catálogo a Sistema), se mueve el nodo
+                    remove(ref(db, `contenido_sitio/${currentEditSeccion}/${currentEditId}`));
+                    itemRef = push(ref(db, `contenido_sitio/${seccion}`));
+                } else {
+                    // Si se mantiene en la misma categoría, solo se actualiza
+                    itemRef = ref(db, `contenido_sitio/${seccion}/${currentEditId}`);
+                }
+            } else {
+                // Modo Nueva Publicación
+                itemRef = push(ref(db, `contenido_sitio/${seccion}`));
+            }
+
+            set(itemRef, {
+                nombre: nombre,
+                desc: desc,
+                img: img,
+                link: link
+            }).then(() => {
+                alert(currentEditId ? "¡Cambios guardados correctamente!" : "¡Módulo publicado correctamente!");
+                volverAdminPanel();
+            }).catch((error) => {
+                msg.style.color = "red";
+                msg.innerText = "Error: " + error.message;
+            });
+        }
+                
+        // --- FIREBASE CUESTIONARIO SOCIOS ---
+        window.guardarRespuestasFirebase = function(data) {
+            const newRef = push(ref(db, 'respuestas_socios'));
+            set(newRef, data).then(() => {
+                alert("¡Respuestas enviadas correctamente! El administrador revisará tu perfil.");
+                window.location.hash = '';
+                window.location.reload();
+            }).catch((err) => {
+                alert("Error al enviar: " + err.message);
+                document.getElementById('btn-enviar-cuest').innerText = "ENVIAR EVALUACIÓN";
+                document.getElementById('btn-enviar-cuest').disabled = false;
+            });
+        }
+
+        onValue(ref(db, 'respuestas_socios'), (snapshot) => {
+            const data = snapshot.val();
+            const container = document.getElementById('lista-respuestas-socios');
+            if(!container) return;
+            
+            container.innerHTML = '';
+            if(!data) {
+                container.innerHTML = '<p style="color:#888; text-align:center;">Aún no hay respuestas de prospectos a socio.</p>';
+                return;
+            }
+
+                        Object.keys(data).reverse().forEach(key => {
+                const item = data[key];
+                
+                // Extraer y construir la lista de respuestas dinámicamente
+                let respuestasList = `<p style="color:var(--primary); font-weight:bold; font-size:1.1rem; margin-bottom:10px; text-transform:uppercase;">Puntaje: ${item.puntaje !== undefined ? item.puntaje : '?'} / 10</p>`;
+                if (item.respuestas) {
+                    for (let i = 1; i <= 10; i++) {
+                        let r = item.respuestas['p'+i] || 'Sin respuesta';
+                        respuestasList += `<p style="color:#ccc; font-size:0.85rem; margin-bottom:5px; border-bottom:1px solid #333; padding-bottom:5px;"><strong>P${i}:</strong> ${r}</p>`;
+                    }
+                }
+
+                const div = document.createElement('div');
+                div.style.cssText = "background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 15px; margin-bottom: 20px;";
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; border-bottom:1px solid #333; padding-bottom:10px; margin-bottom:10px;">
+                        <strong style="color:var(--primary); font-size:1.1rem;">${item.nombre}</strong>
+                        <span style="color:#888; font-size:0.8rem;">${item.fecha}</span>
+                    </div>
+                    <p style="color:white; margin-bottom:15px; font-size: 1.1rem;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> ${item.whatsapp}</p>
+                    
+                    <div style="background: #080808; padding: 10px; border-radius: 5px; margin-bottom: 10px; border: 1px solid #222; max-height: 200px; overflow-y: auto;">
+                        ${respuestasList}
+                    </div>
+
+                    <div style="background: rgba(0,255,136,0.05); padding: 10px; margin-top: 15px; border-radius: 5px; border-left: 3px solid var(--primary);">
+                        <p style="color:white; font-size:0.9rem; margin-bottom:5px;"><strong>Accesos que desea:</strong> ${item.credenciales}</p>
+                        <p style="color:white; font-size:0.9rem;"><strong>¿Acepta Normas?:</strong> ${item.terminos}</p>
+                    </div>
+
+                    <div style="display:flex; gap:10px; margin-top:15px;">
+                        <button onclick="window.open('https://wa.me/${item.whatsapp ? item.whatsapp.replace(/[^0-9]/g, '') : ''}?text=Hola ${item.nombre}, revisé tu evaluación de socio ZonaTecno y sacaste ${item.puntaje}/10...', '_blank')" class="btn btn-primary" style="flex:1; padding: 8px; font-size:0.8rem;"><i class="fab fa-whatsapp"></i> Hablarle</button>
+                        <button onclick="eliminarRespuestaSocio('${key}')" class="btn btn-outline" style="padding: 8px; font-size:0.8rem; color:#ff3366; border-color:#ff3366;"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+        });
+
+        window.eliminarRespuestaSocio = function(key) {
+            if(confirm('¿Estás seguro de que quieres eliminar esta evaluación?')) {
+                remove(ref(db, 'respuestas_socios/' + key));
+            }
+        };
+
+    </script>
+</body>
+</html>
